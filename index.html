@@ -6,7 +6,7 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let hsv={h:35,s:9,v:95}, current=null, previewURL=null, favorites=[];
+let hsv={h:35,s:0,v:100}, current=null, previewURL=null, favorites=[];
 try{favorites=JSON.parse(localStorage.getItem('bcs-colors')||'[]').filter(x=>/^#[0-9a-f]{6}$/i.test(x)).slice(0,100)}catch{}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
 function rgb(){let h=hsv.h%360,s=hsv.s/100,v=hsv.v/100,c=v*s,x=c*(1-Math.abs(h/60%2-1)),m=v-c;let r=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return r.map(n=>Math.round((n+m)*255))}
